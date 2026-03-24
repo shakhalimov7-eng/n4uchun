@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ko'kcha — O'zbek Milliy Taomlari</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:    #C9973A;
+      --gold-lt: #E8C97A;
+      --cream:   #F5EDD8;
+      --rust:    #8B3A2A;
+      --deep:    #1A1108;
+      --blue:    #1B3A5C;
+      --tile:    #2A5F7E;
+      --text:    #3A2A18;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Jost', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ── ORNAMENT SVG PATTERN ── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23C9973A' stroke-width='0.3' opacity='0.25'%3E%3Cpolygon points='30,4 34,20 50,20 37,30 42,46 30,36 18,46 23,30 10,20 26,20'/%3E%3Ccircle cx='30' cy='30' r='26'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 60px 60px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; width: 100%;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 18px 60px;
+      background: rgba(26, 17, 8, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(201,151,58,.25);
+      z-index: 100;
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.6rem; font-weight: 700;
+      color: var(--gold);
+      letter-spacing: .08em;
+    }
+    .nav-logo span { color: var(--cream); }
+    nav ul { list-style: none; display: flex; gap: 40px; }
+    nav a {
+      text-decoration: none; color: var(--cream);
+      font-size: .78rem; font-weight: 400; letter-spacing: .18em;
+      text-transform: uppercase;
+      transition: color .3s;
+    }
+    nav a:hover { color: var(--gold); }
+    .nav-cta {
+      background: var(--gold); color: var(--deep) !important;
+      padding: 9px 22px; border-radius: 2px; font-weight: 500;
+      letter-spacing: .12em;
+    }
+    .nav-cta:hover { background: var(--gold-lt) !important; }
+
+    /* ── HERO ── */
+    #hero {
+      position: relative; height: 100vh; display: flex;
+      flex-direction: column; align-items: center; justify-content: center;
+      text-align: center; overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, #0D0905 0%, #1A1108 50%, #2A1A0A 100%);
+      z-index: 0;
+    }
+    .hero-arch {
+      position: absolute; bottom: -1px; left: 50%; transform: translateX(-50%);
+      width: 120%; z-index: 1;
+    }
+    .hero-arch svg { width: 100%; height: auto; display: block; }
+
+    /* decorative rings */
+    .ring {
+      position: absolute; border-radius: 50%;
+      border: 1px solid rgba(201,151,58,.18);
+      pointer-events: none; z-index: 0;
+      animation: pulse 6s ease-in-out infinite;
+    }
+    .ring:nth-child(1) { width: 600px; height: 600px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 0s; }
+    .ring:nth-child(2) { width: 800px; height: 800px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 1.5s; }
+    .ring:nth-child(3) { width: 1050px; height: 1050px; top: 50%; left: 50%; transform: translate(-50%,-50%); animation-delay: 3s; }
+    @keyframes pulse {
+      0%,100% { opacity:.15; }
+      50%      { opacity:.45; }
+    }
+
+    .hero-content { position: relative; z-index: 2; padding: 0 20px; }
+    .hero-eyebrow {
+      font-size: .72rem; letter-spacing: .35em; color: var(--gold);
+      text-transform: uppercase; margin-bottom: 20px;
+      animation: fadeUp .9s .2s both;
+    }
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3.5rem, 8vw, 7.5rem);
+      font-weight: 700; line-height: 1.0;
+      color: var(--cream);
+      animation: fadeUp 1s .4s both;
+    }
+    .hero-title em { color: var(--gold); font-style: italic; }
+    .hero-sub {
+      margin: 24px auto 0; max-width: 480px;
+      font-size: 1rem; color: rgba(245,237,216,.65); line-height: 1.7;
+      font-weight: 300;
+      animation: fadeUp 1s .6s both;
+    }
+    .hero-buttons {
+      margin-top: 42px; display: flex; gap: 18px; justify-content: center;
+      animation: fadeUp 1s .8s both;
+    }
+    .btn-primary {
+      background: var(--gold); color: var(--deep);
+      padding: 14px 38px; border: none; border-radius: 2px;
+      font-family: 'Jost', sans-serif; font-size: .82rem; font-weight: 500;
+      letter-spacing: .18em; text-transform: uppercase; cursor: pointer;
+      text-decoration: none;
+      transition: background .3s, transform .2s;
+    }
+    .btn-primary:hover { background: var(--gold-lt); transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent; color: var(--cream);
+      padding: 14px 38px; border: 1px solid rgba(245,237,216,.35);
+      border-radius: 2px;
+      font-family: 'Jost', sans-serif; font-size: .82rem; font-weight: 400;
+      letter-spacing: .18em; text-transform: uppercase; cursor: pointer;
+      text-decoration: none;
+      transition: border-color .3s, color .3s;
+    }
+    .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      display: flex; align-items: center; gap: 18px;
+      justify-content: center; padding: 0 0 48px;
+    }
+    .divider-line { flex: 1; max-width: 120px; height: 1px; background: var(--gold); opacity: .4; }
+    .divider-diamond {
+      width: 10px; height: 10px; background: var(--gold);
+      transform: rotate(45deg); opacity: .7;
+    }
+
+    /* ── SECTION BASE ── */
+    section { position: relative; z-index: 1; }
+    .section-label {
+      font-size: .68rem; letter-spacing: .35em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 10px;
+    }
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700; line-height: 1.15;
+    }
+
+    /* ── ABOUT ── */
+    #about {
+      background: var(--deep); color: var(--cream);
+      padding: 120px 60px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 100px;
+      align-items: center;
+    }
+    .about-visual {
+      position: relative;
+    }
+    .about-frame {
+      width: 100%; aspect-ratio: 3/4;
+      background: linear-gradient(145deg, var(--rust) 0%, #4A1E12 60%, var(--blue) 100%);
+      border-radius: 4px; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .about-emblem {
+      font-size: 9rem; opacity: .25;
+      filter: drop-shadow(0 0 30px rgba(201,151,58,.5));
+    }
+    .about-badge {
+      position: absolute; bottom: -24px; right: -24px;
+      width: 140px; height: 140px;
+      background: var(--gold); border-radius: 50%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      text-align: center;
+    }
+    .about-badge .num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem; font-weight: 700; color: var(--deep); line-height: 1;
+    }
+    .about-badge .lbl {
+      font-size: .6rem; letter-spacing: .12em; color: var(--deep);
+      text-transform: uppercase; margin-top: 2px;
+    }
+    .about-text .section-title { color: var(--cream); margin-bottom: 28px; }
+    .about-text p { color: rgba(245,237,216,.7); line-height: 1.85; font-weight: 300; margin-bottom: 18px; }
+    .about-stats {
+      display: flex; gap: 40px; margin-top: 44px;
+      border-top: 1px solid rgba(201,151,58,.2); padding-top: 36px;
+    }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.4rem; font-weight: 700; color: var(--gold);
+    }
+    .stat-lbl { font-size: .75rem; color: rgba(245,237,216,.5); letter-spacing: .1em; margin-top: 4px; }
+
+    /* ── MENU ── */
+    #menu {
+      padding: 120px 60px;
+      background: var(--cream);
+    }
+    #menu > .section-header { text-align: center; margin-bottom: 70px; }
+    #menu .section-title { color: var(--deep); }
+    .menu-tabs {
+      display: flex; justify-content: center; gap: 0;
+      margin-bottom: 56px; border-bottom: 1px solid rgba(58,42,24,.15);
+    }
+    .tab {
+      padding: 12px 32px; cursor: pointer;
+      font-size: .78rem; letter-spacing: .2em; text-transform: uppercase;
+      color: rgba(58,42,24,.5); border-bottom: 2px solid transparent;
+      transition: all .3s; background: none; border-top: none; border-left: none; border-right: none;
+      font-family: 'Jost', sans-serif;
+    }
+    .tab:hover { color: var(--text); }
+    .tab.active { color: var(--rust); border-bottom-color: var(--rust); font-weight: 500; }
+    .menu-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px;
+    }
+    .menu-card {
+      background: #fff; border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 2px 24px rgba(58,42,24,.08);
+      transition: transform .35s, box-shadow .35s;
+    }
+    .menu-card:hover { transform: translateY(-8px); box-shadow: 0 16px 48px rgba(58,42,24,.15); }
+    .card-img {
+      height: 220px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem;
+    }
+    .card-img.plov   { background: linear-gradient(135deg, #8B3A2A, #C9973A); }
+    .card-img.lagman { background: linear-gradient(135deg, #1B3A5C, #2A5F7E); }
+    .card-img.manti  { background: linear-gradient(135deg, #3A5C1B, #7E9F2A); }
+    .card-img.shurpa { background: linear-gradient(135deg, #5C3A1B, #C9973A); }
+    .card-img.samsa  { background: linear-gradient(135deg, #5C1B3A, #C93A73); }
+    .card-img.kebab  { background: linear-gradient(135deg, #1B5C3A, #2AC984); }
+    .card-body { padding: 24px 28px; }
+    .card-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.45rem; font-weight: 700; color: var(--deep); margin-bottom: 8px;
+    }
+    .card-desc { font-size: .85rem; color: #7A6A5A; line-height: 1.6; margin-bottom: 20px; font-weight: 300; }
+    .card-footer { display: flex; align-items: center; justify-content: space-between; }
+    .card-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; font-weight: 600; color: var(--rust);
+    }
+    .card-order {
+      background: none; border: 1px solid var(--gold);
+      color: var(--gold); padding: 7px 16px; border-radius: 2px;
+      font-family: 'Jost', sans-serif; font-size: .72rem;
+      letter-spacing: .15em; text-transform: uppercase; cursor: pointer;
+      transition: all .3s;
+    }
+    .card-order:hover { background: var(--gold); color: var(--deep); }
+    .menu-panel { display: none; }
+    .menu-panel.active { display: block; }
+
+    /* ── EXPERIENCE ── */
+    #experience {
+      background: var(--deep);
+      padding: 120px 60px;
+      text-align: center;
+      color: var(--cream);
+    }
+    #experience .section-title { margin-bottom: 70px; }
+    .exp-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px;
+    }
+    .exp-cell {
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(201,151,58,.12);
+      padding: 52px 30px; transition: background .35s;
+    }
+    .exp-cell:hover { background: rgba(201,151,58,.08); }
+    .exp-icon { font-size: 2.8rem; margin-bottom: 22px; display: block; }
+    .exp-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.35rem; font-weight: 600; color: var(--gold); margin-bottom: 12px;
+    }
+    .exp-desc { font-size: .85rem; color: rgba(245,237,216,.5); line-height: 1.7; font-weight: 300; }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials {
+      padding: 120px 60px; background: var(--cream); text-align: center;
+    }
+    .testimonials-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 64px;
+    }
+    .t-card {
+      background: #fff; border-radius: 4px; padding: 40px 36px;
+      box-shadow: 0 2px 20px rgba(58,42,24,.07); text-align: left;
+      border-top: 3px solid var(--gold);
+    }
+    .t-stars { color: var(--gold); font-size: 1rem; letter-spacing: 4px; margin-bottom: 20px; }
+    .t-text {
+      font-family: 'Cormorant Garamond', serif; font-style: italic;
+      font-size: 1.05rem; line-height: 1.75; color: var(--text); margin-bottom: 24px;
+    }
+    .t-author { display: flex; align-items: center; gap: 14px; }
+    .t-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: var(--rust); display: flex; align-items: center; justify-content: center;
+      font-size: 1.2rem; color: var(--cream);
+    }
+    .t-name { font-weight: 500; font-size: .88rem; }
+    .t-loc { font-size: .75rem; color: #9A8A7A; margin-top: 2px; }
+
+    /* ── RESERVATION ── */
+    #reservation {
+      padding: 140px 60px;
+      background: linear-gradient(135deg, var(--rust) 0%, #6B2A1A 50%, var(--blue) 100%);
+      text-align: center; color: var(--cream);
+      position: relative; overflow: hidden;
+    }
+    #reservation::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='white' stroke-width='0.4' opacity='0.08'%3E%3Cpolygon points='40,5 46,27 68,27 50,41 57,63 40,49 23,63 30,41 12,27 34,27'/%3E%3C/g%3E%3C/svg%3E") repeat;
+      background-size: 80px 80px;
+      pointer-events: none;
+    }
+    #reservation .section-title { color: #fff; margin-bottom: 14px; }
+    #reservation p { color: rgba(255,255,255,.7); font-size: 1rem; margin-bottom: 50px; font-weight: 300; }
+    .res-form {
+      display: grid; grid-template-columns: 1fr 1fr 1fr auto; gap: 14px;
+      max-width: 860px; margin: 0 auto;
+    }
+    .res-form input, .res-form select {
+      background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.25);
+      color: #fff; padding: 16px 20px; border-radius: 2px;
+      font-family: 'Jost', sans-serif; font-size: .9rem;
+      outline: none; transition: border-color .3s;
+    }
+    .res-form input::placeholder { color: rgba(255,255,255,.5); }
+    .res-form select option { color: var(--deep); background: #fff; }
+    .res-form input:focus, .res-form select:focus { border-color: var(--gold-lt); }
+    .res-btn {
+      background: var(--gold); color: var(--deep); border: none;
+      padding: 16px 32px; border-radius: 2px;
+      font-family: 'Jost', sans-serif; font-size: .82rem;
+      font-weight: 500; letter-spacing: .15em; text-transform: uppercase;
+      cursor: pointer; white-space: nowrap; transition: background .3s;
+    }
+    .res-btn:hover { background: var(--gold-lt); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #0D0905; color: rgba(245,237,216,.5);
+      padding: 80px 60px 40px;
+    }
+    .footer-grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 60px;
+      padding-bottom: 60px;
+      border-bottom: 1px solid rgba(201,151,58,.15);
+    }
+    .footer-brand .nav-logo { font-size: 1.8rem; display: block; margin-bottom: 20px; }
+    .footer-brand p { font-size: .88rem; line-height: 1.8; font-weight: 300; }
+    .footer-col h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem; font-weight: 600; color: var(--gold);
+      margin-bottom: 20px;
+    }
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 10px; }
+    .footer-col a { text-decoration: none; color: rgba(245,237,216,.5); font-size: .85rem; transition: color .3s; }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom {
+      padding-top: 32px; display: flex; justify-content: space-between; align-items: center;
+      font-size: .78rem;
+    }
+    .social-links { display: flex; gap: 16px; }
+    .social-link {
+      width: 38px; height: 38px; border: 1px solid rgba(201,151,58,.3); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 1rem;
+      text-decoration: none; color: rgba(245,237,216,.6);
+      transition: all .3s;
+    }
+    .social-link:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* scroll reveal */
+    .reveal { opacity: 0; transform: translateY(40px); transition: all .8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (max-width: 900px) {
+      nav { padding: 16px 24px; }
+      nav ul { display: none; }
+      #about { grid-template-columns: 1fr; padding: 80px 24px; gap: 60px; }
+      #menu, #experience, #testimonials, #reservation { padding: 80px 24px; }
+      .menu-grid { grid-template-columns: 1fr; }
+      .exp-grid { grid-template-columns: 1fr 1fr; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+      .res-form { grid-template-columns: 1fr; }
+      footer { padding: 60px 24px 30px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Dastur<span>xon</span></div>
+  <ul>
+    <li><a href="#about">Biz haqimizda</a></li>
+    <li><a href="#menu">Menyu</a></li>
+    <li><a href="#experience">Muhit</a></li>
+    <li><a href="#testimonials">Fikrlar</a></li>
+    <li><a href="#reservation" class="nav-cta">Bron qilish</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="ring"></div>
+  <div class="ring"></div>
+  <div class="ring"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Toshkent · O'zbekiston · 1998-yildan beri</p>
+    <h1 class="hero-title">O'zbek <em>Milliy</em><br>Taomlari</h1>
+    <p class="hero-sub">Asrlar davomida o'tib kelgan noyob retseptlar asosida tayyorlangan haqiqiy milliy taomlarni totib ko'ring.</p>
+    <div class="hero-buttons">
+      <a href="#menu" class="btn-primary">Menyuni ko'rish</a>
+      <a href="#reservation" class="btn-outline">Stol bron qilish</a>
+    </div>
+  </div>
+  <div class="hero-arch">
+    <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M0,120 L0,60 Q360,0 720,0 Q1080,0 1440,60 L1440,120 Z" fill="#F5EDD8"/>
+    </svg>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual reveal">
+    <div class="about-frame">
+      <div class="about-emblem">🏺</div>
+    </div>
+    <div class="about-badge">
+      <div class="num">25+</div>
+      <div class="lbl">Yillik<br>tajriba</div>
+    </div>
+  </div>
+  <div class="about-text reveal">
+    <p class="section-label">Bizning hikoyamiz</p>
+    <h2 class="section-title">Ona zaminning<br>ta'mi va ruhi</h2>
+    <p>Ko'kcha 1998-yilda Toshkentning qalbida ochildi. Maqsadimiz sodda edi — mehmonlarimizga o'zbek milliy taomlarining chinakam ta'mini, issiq mehmon-do'stligini va dasturxon barakat-salomatligini ulashish.</p>
+    <p>Bizning oshpazlarimiz Samarqand, Buxoro va Xiva an'analarini birlashtirgan noyob retseptlar asosida ishlaydi. Har bir taom — bu tariximiz, san'atimiz va ruhimizning aksi.</p>
+    <div class="about-stats">
+      <div>
+        <div class="stat-num">80+</div>
+        <div class="stat-lbl">Milliy taom</div>
+      </div>
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-lbl">Kunlik mehmon</div>
+      </div>
+      <div>
+        <div class="stat-num">12</div>
+        <div class="stat-lbl">Mukofot</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section id="menu">
+  <div class="section-header">
+    <p class="section-label">Bizning menyu</p>
+    <h2 class="section-title" style="color:var(--deep)">Asosiy taomlar</h2>
+  </div>
+
+  <div class="menu-tabs">
+    <button class="tab active" onclick="switchTab(this,'asosiy')">Asosiy taomlar</button>
+    <button class="tab" onclick="switchTab(this,'sho')">Sho'rvalar</button>
+    <button class="tab" onclick="switchTab(this,'non')">Non & Somsa</button>
+  </div>
+
+  <div id="asosiy" class="menu-panel active">
+    <div class="menu-grid">
+      <div class="menu-card reveal">
+        <div class="card-img plov">🍚</div>
+        <div class="card-body">
+          <div class="card-title">Fergʼona Oshi</div>
+          <div class="card-desc">Qo'ziqorin, ziravorlar va nozik go'sht bilan tayyorlangan Farg'ona uslubidagi haqiqiy palov.</div>
+          <div class="card-footer">
+            <div class="card-price">45 000 so'm</div>
+            <button class="card-order">Buyurtma</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="card-img lagman">🍜</div>
+        <div class="card-body">
+          <div class="card-title">Qo'lda Cho'zilgan Lag'mon</div>
+          <div class="card-desc">An'anaviy qo'lda tayyorlangan uzun noodles, boy go'sht va sabzavot sousi bilan.</div>
+          <div class="card-footer">
+            <div class="card-price">38 000 so'm</div>
+            <button class="card-order">Buyurtma</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="card-img manti">🥟</div>
+        <div class="card-body">
+          <div class="card-title">Tandirda Manti</div>
+          <div class="card-desc">Archa tantanasi bilan tayyorlangan, ichida mol go'shti va piyoz bo'lgan nozik yupqa manti.</div>
+          <div class="card-footer">
+            <div class="card-price">32 000 so'm</div>
+            <button class="card-order">Buyurtma</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="sho" class="menu-panel">
+    <div class="menu-grid">
+      <div class="menu-card reveal">
+        <div class="card-img shurpa">🍲</div>
+        <div class="card-body">
+          <div class="card-title">Qo'zi Sho'rva</div>
+          <div class="card-desc">Butun qo'zi go'shti va yangi sabzavotlar bilan tayyorlangan bay-bay sho'rva.</div>
+          <div class="card-footer">
+            <div class="card-price">42 000 so'm</div>
+            <button class="card-order">Buyurtma</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="card-img kebab">🥣</div>
+        <div class="card-body">
+          <div class="card-title">Mastava</div>
+          <div class="card-desc">Guruch va go'sht asosida tayyorlangan, gajar va limon bilan ta'mlangan issiq sho'rva.</div>
+          <div class="card-footer">
+            <div class="card-price">35 000 so'm</div>
+            <button class="card-order">Buyurtma</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="card-img samsa">🍜</div>
+        <div class="card-body">
+          <div class="card-title">Dimlama</div>
+          <div class="card-desc">Qozon ichida dum-burama pishirilgan go'sht va sabzavotlar, o'zbek bahorining ta'mi.</div>
+          <div class="card-footer">
+            <div class="card-price">48 000 so'm</div>
+            <button class="card-order">Buyurtma</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="non" class="menu-panel">
+    <div class="menu-grid">
+      <div class="menu-card reveal">
+        <div class="card-img samsa">🥐</div>
+        <div class="card-body">
+          <div class="card-title">Tandirda Somsa</div>
+          <div class="card-desc">Tandir pechida pishirilgan, ichida qo'zi go'shti va piyoz bo'lgan tilladan oltin somsa.</div>
+          <div class="card-footer">
+            <div class="card-price">12 000 so'm</div>
+            <button class="card-order">Buyurtma</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="card-img manti">🫓</div>
+        <div class="card-body">
+          <div class="card-title">Samarqand Noni</div>
+          <div class="card-desc">Kunjut va qovoq urug'i sepilgan, tandirda pishirilgan yumaloq Samarqand noni.</div>
+          <div class="card-footer">
+            <div class="card-price">8 000 so'm</div>
+            <button class="card-order">Buyurtma</button>
+          </div>
+        </div>
+      </div>
+      <div class="menu-card reveal">
+        <div class="card-img lagman">🍞</div>
+        <div class="card-body">
+          <div class="card-title">Gʼildirak Non</div>
+          <div class="card-desc">Markazida naqsh bo'lgan, sezamli asal va yog' bilan moylangan nozik g'ildirak non.</div>
+          <div class="card-footer">
+            <div class="card-price">10 000 so'm</div>
+            <button class="card-order">Buyurtma</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Nima taklif etamiz</p>
+  <h2 class="section-title">Unutilmas tajriba</h2>
+  <div class="exp-grid" style="margin-top:64px">
+    <div class="exp-cell reveal">
+      <span class="exp-icon">🏺</span>
+      <div class="exp-title">Milliy Muhit</div>
+      <div class="exp-desc">O'zbek milliy naqshlari, gilamlari va san'ati bilan bezatilgan noyob milliy muhit.</div>
+    </div>
+    <div class="exp-cell reveal">
+      <span class="exp-icon">👨‍🍳</span>
+      <div class="exp-title">Ustoz Oshpazlar</div>
+      <div class="exp-desc">30 yildan ortiq tajribaga ega ustoz oshpazlarimiz har bir taomni sevgi bilan tayyorlaydi.</div>
+    </div>
+    <div class="exp-cell reveal">
+      <span class="exp-icon">🎵</span>
+      <div class="exp-title">Jonli Musiqa</div>
+      <div class="exp-desc">Dam olish kunlari jonli o'zbek milliy musiqasi kechalari va folklor ko'rsatuvlari.</div>
+    </div>
+    <div class="exp-cell reveal">
+      <span class="exp-icon">🌿</span>
+      <div class="exp-title">Mahalliy Ingredientlar</div>
+      <div class="exp-desc">Faqat O'zbekistonning tetik havosi va iqlimida yetishtirgan toza mahalliy mahsulotlar.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <p class="section-label">Mehmonlarimiz fikri</p>
+  <h2 class="section-title" style="color:var(--deep)">Ular nima deyishadi</h2>
+  <div class="testimonials-grid">
+    <div class="t-card reveal">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"Toshkentda yegan eng mazali palovm shu yerda! Fergʼona uslubidagi osh — umrim bo'yi unutolmayman. Muhit ham juda chiroyli."</p>
+      <div class="t-author">
+        <div class="t-avatar">A</div>
+        <div>
+          <div class="t-name">Aziza Qodirov</div>
+          <div class="t-loc">Toshkent, O'zbekiston</div>
+        </div>
+      </div>
+    </div>
+    <div class="t-card reveal">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"I visited Uzbekistan and this restaurant gave me the most authentic experience. The manti and lagman are absolutely incredible. Will come back!"</p>
+      <div class="t-author">
+        <div class="t-avatar">J</div>
+        <div>
+          <div class="t-name">James Miller</div>
+          <div class="t-loc">London, Buyuk Britaniya</div>
+        </div>
+      </div>
+    </div>
+    <div class="t-card reveal">
+      <div class="t-stars">★★★★★</div>
+      <p class="t-text">"Samimiy xizmat, ajoyib taomlar va go'zal milliy muhit. Oila bilan har hafta kelamiz. Dasturxon — haqiqatan ham o'zbek mehmondo'stligining ramzi!"</p>
+      <div class="t-author">
+        <div class="t-avatar">B</div>
+        <div>
+          <div class="t-name">Bobur Rahimov</div>
+          <div class="t-loc">Samarqand, O'zbekiston</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESERVATION -->
+<section id="reservation">
+  <p class="section-label" style="color:var(--gold-lt)">Stol band qilish</p>
+  <h2 class="section-title">Sizi kutib qolamiz</h2>
+  <p>Maxsus tadbir yoki romantik kecha uchun stolni oldindan band qiling.</p>
+  <div class="res-form">
+    <input type="text" placeholder="Ismingiz" />
+    <input type="date" />
+    <select>
+      <option value="">Mehmon soni</option>
+      <option>1–2 kishi</option>
+      <option>3–4 kishi</option>
+      <option>5–8 kishi</option>
+      <option>9+ kishi</option>
+    </select>
+    <button class="res-btn">Bron qilish</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo">Dastur<span>xon</span></div>
+      <p>O'zbek milliy taomlarining eng yaxshi ta'miga xush kelibsiz. Biz har bir mehmonimizni mehr bilan kutib olamiz.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Sahifalar</h4>
+      <ul>
+        <li><a href="#about">Biz haqimizda</a></li>
+        <li><a href="#menu">Menyu</a></li>
+        <li><a href="#experience">Muhit</a></li>
+        <li><a href="#testimonials">Sharhlar</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Ish vaqti</h4>
+      <ul>
+        <li><a href="#">Du–Ju: 10:00–22:00</a></li>
+        <li><a href="#">Sha–Ya: 10:00–23:00</a></li>
+        <li><a href="#">Bayramlar: 11:00–23:00</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Bog'lanish</h4>
+      <ul>
+        <li><a href="#">+998 71 123 45 67</a></li>
+        <li><a href="#">info@dasturxon.uz</a></li>
+        <li><a href="#">Navoiy ko'ch., 15, Toshkent</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2024 Dasturxon. Barcha huquqlar himoyalangan.</div>
+    <div class="social-links">
+      <a class="social-link" href="#">📘</a>
+      <a class="social-link" href="#">📸</a>
+      <a class="social-link" href="#">▶️</a>
+      <a class="social-link" href="#">✈️</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // TAB SWITCHING
+  function switchTab(el, id) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById(id).classList.add('active');
+  }
+
+  // SCROLL REVEAL
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => io.observe(r));
+
+  // NAV SCROLL EFFECT
+  window.addEventListener('scroll', () => {
+    document.querySelector('nav').style.padding =
+      window.scrollY > 60 ? '12px 60px' : '18px 60px';
+  });
+</script>
+</body>
+</html>
